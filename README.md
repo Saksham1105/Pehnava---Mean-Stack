@@ -1,6 +1,6 @@
-# Pehnava RJ01 — MEAN Stack
+# Pehnava RJ01 — Fashion Brand & Store Showcase
 
-> Informational fashion boutique website for **Pehnava RJ01 (Pahnave Wale Bhaiya), Ajmer**, migrated from React/Vite to the **MEAN stack**.
+> Premium informational fashion website for **Pehnava RJ01**, Ajmer, Rajasthan, built as a brand showcase and digital lookbook with WhatsApp enquiries and store-visit discovery.
 
 [![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -18,32 +18,34 @@ GitHub: [@Saksham1105](https://github.com/Saksham1105)
 
 **Visit the deployed Pehnava RJ01 website:**
 
-👉 **https://pehnava---mean-stack.sswaggyiirush.workers.dev**
+👉 **https://pehnava.mazrik.in/**
 
 ## Overview
 
-Pehnava RJ01 is a premium, responsive **informational boutique website** designed to present the store's collections, brand story, reviews, Instagram presence, physical store information, and WhatsApp enquiry experience.
+Pehnava RJ01 is a premium, responsive **fashion brand and store showcase website** designed to present the brand, collections, lookbook, Instagram presence, physical store information, and WhatsApp enquiry experience.
 
-The project has been migrated from the original React/Vite implementation to a modular MEAN architecture while preserving the existing visual identity and user experience.
+The current website is intentionally **informational/showcase only**. Its primary customer journey is:
+
+**Discover → Explore Collections → Browse Looks → Enquire on WhatsApp → Visit Store**
+
+This release is **not an e-commerce application**.
 
 ### Current Scope
 
-This release is **informational only**.
-
-It does **not** include:
+The website does **not** include:
 
 - Shopping cart
 - Checkout
 - Online payments
 - Customer authentication/accounts
-- Order management
-- Inventory management
 - Wishlist
+- Inventory management
+- Order management
 - Coupons
 - Shipping/delivery workflows
 - Admin dashboard
 
-Any future e-commerce functionality will be treated as a separate development phase based on the client's requirements at that time.
+Any future commerce functionality should be treated as a separate development phase based on client requirements.
 
 ---
 
@@ -74,9 +76,9 @@ Any future e-commerce functionality will be treated as a separate development ph
 ### Supporting Technologies
 
 - Google Fonts — **Bodoni Moda** and **Manrope**
-- IntersectionObserver-based scroll reveal
-- CSS marquee animations
-- WhatsApp deep links
+- IntersectionObserver-based reveal behavior
+- CSS-based visual transitions/marquees where implemented
+- WhatsApp deep links and enquiry composer
 - Google Maps directions
 
 ---
@@ -88,7 +90,7 @@ Any future e-commerce functionality will be treated as a separate development ph
 │         Angular 20           │
 │                              │
 │ Pages / Components / UI      │
-│ CatalogService / Modals      │
+│ Services / Modals / Filters  │
 └──────────────┬───────────────┘
                │ HTTP
                ▼
@@ -106,17 +108,17 @@ Any future e-commerce functionality will be treated as a separate development ph
 └──────────────────────────────┘
 ```
 
-The frontend also includes **fallback catalog/store data**, allowing the informational experience to remain usable when the API is temporarily unavailable during local development.
+The frontend can use fallback catalog/store data when the API is temporarily unavailable during development.
 
 ---
 
 ## Angular Component Architecture
 
-The interface is split into reusable standalone components rather than a single monolithic component.
+The interface is split into reusable standalone components.
 
 | Component | Purpose |
 |---|---|
-| `BrandLogoComponent` | Reusable Pehnava wordmark variants |
+| `BrandLogoComponent` | Reusable Pehnava branding/logo variants |
 | `NavbarComponent` | Sticky desktop navigation and mobile drawer |
 | `HeroComponent` | Editorial hero section and primary CTAs |
 | `IntroSectionComponent` | Brand philosophy and boutique highlights |
@@ -124,26 +126,26 @@ The interface is split into reusable standalone components rather than a single 
 | `FeaturedLooksComponent` | Lookbook grid and category filters |
 | `WhatsAppSectionComponent` | WhatsApp enquiry experience and quick prompts |
 | `WhyPehnavaComponent` | Boutique value propositions |
-| `CustomerReviewsComponent` | Dual continuous review marquees |
+| `CustomerReviewsComponent` | Customer review showcase |
 | `InstagramSectionComponent` | Instagram showcase grid |
 | `AboutSectionComponent` | Brand story and store identity |
 | `VisitUsComponent` | Store address, hours and directions |
 | `FooterComponent` | Footer navigation and contact information |
-| `FloatingWhatsAppComponent` | Scroll-triggered WhatsApp CTA |
-| `WhatsAppModalComponent` | Inquiry composer modal |
+| `FloatingWhatsAppComponent` | Persistent WhatsApp CTA |
+| `WhatsAppModalComponent` | Enquiry composer modal |
 | `LookModalComponent` | Lookbook quick-view modal |
 
 ---
 
 ## Key Features
 
-### Boutique Lookbook
+### Fashion Lookbook
 
 - Responsive lookbook gallery
 - Category filtering
+- Women / Men editorial sections
 - Quick-view experience
-- Fabric/detail information
-- WhatsApp enquiry action
+- Look-specific WhatsApp enquiry
 
 Supported filters include:
 
@@ -156,80 +158,70 @@ Supported filters include:
 
 ### WhatsApp Enquiries
 
-The website uses WhatsApp as the primary enquiry channel for the current informational phase.
+WhatsApp is the primary enquiry channel for the current informational experience.
 
-- Preset inquiry prompts
+- Preset enquiry prompts
 - Custom message composer
-- Direct WhatsApp launch
-- Store timing information
+- Direct WhatsApp launch when configured
 - Look-specific enquiry messages
+- Safe placeholder handling until the live business number is configured
 
-Official WhatsApp number used by the site:
-
-`+91 80057 85709`
+> **Production note:** the real business WhatsApp number must be verified/configured before launch if it is not already present in the deployment configuration.
 
 ### Store Information
 
 The website includes:
 
 - Physical store address
-- Opening hours
+- Store-visit CTA
 - Google Maps directions
-- Store visit CTA
-- Ajmer-focused boutique messaging
+- Ajmer-focused location messaging
 
-### Responsive Experience
-
-The UI has been audited across desktop, tablet, and mobile breakpoints, with particular attention to:
-
-- Mobile navigation drawer
-- Modal viewport constraints
-- Body scroll locking
-- Horizontal overflow
-- Touch-friendly controls
-- Hero responsiveness
-- Lookbook filters
-- Fixed/floating WhatsApp controls
-- Marquee behavior
+Store hours should be verified with the business owner before being treated as production data.
 
 ---
 
 ## Visual Design System
 
-The Pehnava visual system uses:
-
 ### Typography
 
-- **Bodoni Moda** — editorial fashion headings / wordmark
-- **Manrope** — body copy and interface text
+- **Bodoni Moda** — editorial headings and brand presentation
+- **Manrope** — body copy, navigation and interface text
 
 ### Palette
 
-The design tokens include a combination of:
+- Warm Cream — `#F8F4EE`
+- Warm Sand — `#EDE3D6`
+- Deep Burgundy — `#641F2B`
+- Pehnava Accent Red — `#C92825`
+- Deep Charcoal — `#24201F`
+- Warm Taupe — `#756B63`
+- Subtle Divider — `#E2D7CA`
+- Muted Antique Gold — `#B08A55`
 
-- Mint
-- Sage
-- Deep teal
-- Dark teal
-- Warm wood
-- Rich gold
-- Warm ivory
-- Soft cream
-- Terracotta
-- Dusty rose
+The visual direction is intentionally **light, editorial, premium and approachable**, rather than dark luxury or e-commerce-oriented.
 
-### Motion
+### Branding
 
-The interface includes:
+The header uses a primary **Pehnava** wordmark alongside the official PEHNAVA logo asset. The logo is kept as a supporting brand signature rather than a dominant navbar block.
 
-- Scroll reveal animations
-- Luxury image hover scaling
-- Dual opposing customer-review marquees
-- Modal transitions
-- Mobile drawer transitions
-- Smooth anchor scrolling
+---
 
-Animations are implemented with performance-conscious CSS transforms where appropriate and respect reduced-motion preferences where supported.
+## Responsive & UX Principles
+
+The site is designed mobile-first across modern desktop, tablet and phone widths.
+
+Key UX considerations include:
+
+- Native browser scrolling
+- Lightweight motion and transitions
+- Responsive navigation drawer
+- Touch-friendly controls
+- Horizontal overflow prevention
+- Modal body-scroll locking
+- Accessible dialog interactions
+- Reduced-motion support where implemented
+- Stable image containers to reduce layout shift
 
 ---
 
@@ -247,8 +239,6 @@ http://localhost:5000/api
 GET /api/health
 ```
 
-Returns the API health/status payload.
-
 ### Products / Looks
 
 ```http
@@ -256,15 +246,11 @@ GET /api/products
 GET /api/products/:id
 ```
 
-Returns the informational lookbook/catalog data.
-
 ### Collections
 
 ```http
 GET /api/collections
 ```
-
-Returns the available boutique collections.
 
 ### Store
 
@@ -272,7 +258,7 @@ Returns the available boutique collections.
 GET /api/store
 ```
 
-Returns the official store profile, contact details, opening hours, and address.
+These endpoints support the informational catalog/store experience and are not part of an e-commerce checkout or order-management system.
 
 ---
 
@@ -321,53 +307,42 @@ Pehnava---Mean-Stack/
 
 ### Prerequisites
 
-Install:
-
 - Node.js 20+
 - npm
-- MongoDB (local instance or a MongoDB deployment)
+- MongoDB (local instance or hosted deployment)
 
-### 1. Install frontend dependencies
+### Install frontend dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Install backend dependencies
+### Install backend dependencies
 
 ```bash
 npm --prefix server install
 ```
 
-### 3. Configure environment variables
+### Configure environment variables
 
-Create the required environment files from the provided examples.
-
-Frontend / root configuration:
+Use the provided example environment files as templates.
 
 ```text
 .env.example
-```
-
-Backend configuration:
-
-```text
 server/.env.example
 ```
 
-Do not commit real credentials or secrets.
+Never commit real credentials or secrets.
 
-### 4. Start the Express API
-
-From the project root:
+### Start the Express API
 
 ```bash
 npm run server
 ```
 
-The API runs on the configured backend port (5000 in the current local setup).
+The backend uses the configured API port (5000 in the current local setup).
 
-### 5. Start Angular
+### Start Angular
 
 In another terminal:
 
@@ -381,147 +356,82 @@ Open:
 http://localhost:4200
 ```
 
-The Angular development configuration proxies `/api/*` requests to the Express server.
+The Angular development configuration proxies `/api/*` requests to the Express backend.
 
 ---
 
 ## Database Seeding
 
-The backend includes a seed script for the current informational catalog/store data.
-
-From the project root:
+The backend includes a seed script for the informational catalog/store data.
 
 ```bash
 npm --prefix server run seed
 ```
 
-The seed populates the informational data used by the current website, including:
-
-- Store profile
-- Collections
-- Lookbook entries
-
-No commerce-related collections are required for the current release.
+The seed populates the data needed for the current showcase experience, including store, collection and lookbook information.
 
 ---
 
 ## Deployment
 
-The Angular frontend is deployed on **Cloudflare Workers** using Wrangler and the Angular production output.
+The current live website is available at:
 
-### Live deployment
+**https://pehnava.mazrik.in/**
 
-**https://pehnava---mean-stack.sswaggyiirush.workers.dev**
-
-### Cloudflare build configuration
-
-```text
-Root directory: /
-Production branch: main
-Build command: npm run build
-Deploy command: npx wrangler deploy
-```
-
-Cloudflare serves the Angular SPA from:
-
-```text
-dist/pehnava-rj01/browser
-```
-
-The existing Express + MongoDB backend remains a separate runtime/service from the Workers frontend deployment.
+Deployment-specific infrastructure/configuration should follow the hosting environment represented by the current production setup. Do not assume that the public domain implies a particular backend hosting architecture.
 
 ---
 
 ## Verification & QA
 
-The project has completed a final production-oriented audit.
+The current project has been through responsive, interaction, accessibility and stability refinement for its informational scope.
 
-### Automated Verification
+Before production changes are considered complete, verify locally with:
 
-| Check | Result |
-|---|---|
-| Angular production build | ✅ Passed |
-| Frontend TypeScript/lint check | ✅ Passed |
-| Express backend build | ✅ Passed |
-| API health check | ✅ Passed |
-| API endpoints | ✅ Passed |
-| API fallback resilience | ✅ Passed |
-| React/Vite runtime cleanup | ✅ Passed |
+```bash
+npm run build
+```
 
-### Responsive QA
+and test the live site across desktop, tablet and mobile breakpoints.
 
-| Viewport | Result |
-|---|---|
-| Desktop 1280–1920px | ✅ Passed |
-| Tablet 768–1024px | ✅ Passed |
-| Mobile 360–430px | ✅ Passed |
+Recommended mobile checks include:
 
-Specific mobile checks included:
-
+- 360–430px viewport widths
 - Mobile navigation drawer
-- Drawer scroll lock/unlock
-- Lookbook filter scrolling
+- Lookbook filters
 - Look quick-view modal
-- WhatsApp composer modal
-- Fixed/floating WhatsApp button
-- Horizontal overflow detection
+- WhatsApp composer
+- Floating WhatsApp control
+- Horizontal overflow
 - Touch target sizing
-- Smooth scrolling
-- Responsive typography and layout
-
-### Stability Fixes Completed
-
-The final audit also addressed:
-
-- Tailwind v4/PostCSS processing
-- Google Font build inlining reliability
-- Modal/drawer body scroll-lock cleanup
-- Footer back-to-top accessibility labeling
-- Unused icon-library dependencies
-- Safe browser API access
+- Image loading and layout stability
 
 ---
 
-## Performance & UX Notes
+## Production Checklist
 
-The current implementation prioritizes a smooth boutique browsing experience without adding unnecessary application complexity.
+Before final production handoff, confirm with the business owner:
 
-Key measures include:
+- Real WhatsApp number
+- Store hours
+- Exact business/address wording
+- Final business description
+- Actual Pehnava photography and approved visual assets
+- Final lookbook/category content
 
-- CSS-transform-based marquee animation
-- IntersectionObserver-based reveal behavior
-- Responsive image handling
-- Controlled modal scrolling
-- Cleanup of global scroll-lock state
-- Mobile overflow prevention
-- API fallback behavior
-
----
-
-## Security & Configuration
-
-The current application does not expose authentication or payment functionality because those features are outside the present scope.
-
-Configuration expectations:
-
-- Keep MongoDB connection strings in environment variables.
-- Keep production secrets out of source control.
-- Use the provided `.env.example` files as templates only.
-- Do not place private credentials in Angular client-side code.
+Do not publish unverified business information or fabricated product specifications.
 
 ---
 
 ## Current Release Status
 
-**Status: ✅ Production-ready for the current informational scope**
+**Status: ✅ Informational showcase release**
 
-The website has completed the MEAN migration and final responsive/stability audit.
+The current release is intentionally focused on brand presentation, lookbook discovery, WhatsApp enquiries and physical-store visits.
 
-> **Live website:** https://pehnava---mean-stack.sswaggyiirush.workers.dev
+> **Live website:** https://pehnava.mazrik.in/
 
-> **No known blocking issues remain for the current informational website scope.**
-
-Future e-commerce functionality is intentionally excluded from this release and should be planned as a separate phase once the client confirms the requirements.
+E-commerce functionality is intentionally excluded from this release and should only be added as a separate development phase if requested by the client.
 
 ---
 
